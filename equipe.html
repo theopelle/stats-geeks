@@ -32,6 +32,9 @@ h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:6px}
 .switch button{font:inherit;font-weight:800;font-size:15px;border:0;background:transparent;color:var(--ink);padding:8px 16px;cursor:pointer;min-height:44px}
 .switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .switch button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:16px}.controls .switch{margin:0}
+.switch.mode button[aria-pressed=true]{background:var(--gold);color:#141414}
+[data-mode][hidden]{display:none!important}
 .pitch{position:relative;max-width:600px;aspect-ratio:68/92;border-radius:12px;overflow:hidden;
   background:repeating-linear-gradient(180deg,#2f7d3b 0 8.33%,#2a7236 8.33% 16.66%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.75)}
 .pitch .ln{position:absolute;border:2px solid rgba(255,255,255,.7);pointer-events:none}
@@ -113,7 +116,6 @@ h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:6px}
     <li><a class="l" href="index.html#branlees" data-p="stats">Branlées</a></li>
     <li><a class="l" href="index.html#baton" data-p="stats">Bâton</a></li>
     <li><a class="l" href="equipe.html" data-p="equipe">Équipe type</a></li>
-    <li><a class="l" href="buteurs.html" data-p="buteurs">Buteurs</a></li>
   </ul>
   <button type="button" class="burger" aria-expanded="false" aria-controls="navlist" aria-label="Ouvrir le menu">
     <svg class="bars-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -144,19 +146,26 @@ if(page==='stats'){const L=[...document.querySelectorAll('.nav a.l[data-p=stats]
 
 <header class="band top"><div class="wrap">
   <h1>L'équipe type de la Geek</h1>
-  <p>Le meilleur onze de l'histoire de la Coupe de la Geek, saisons 1 à 20, plus la saison 2 des Rois Geeks. Chaque joueur est classé sur sa moyenne de notes, sans aucun bonus, sur une saison d'au moins 5 matchs. Un joueur n'apparaît qu'une fois, avec sa meilleure saison.</p>
+  <p data-mode="notes">Le meilleur onze de l'histoire de la Coupe de la Geek, saisons 1 à 20, plus la saison 2 des Rois Geeks. Chaque joueur est classé sur sa moyenne de notes, sans aucun bonus, sur une saison d'au moins 5 matchs. Un joueur n'apparaît qu'une fois, avec sa meilleure saison.</p>
+  <p data-mode="buts" hidden>Le onze qui marque le plus. À chaque poste, les joueurs qui ont mis le plus de buts réels sur une saison pour leur équipe MPG. Un joueur n'apparaît qu'une fois, avec sa meilleure saison. Le gardien est tiré au sort parmi nos 5 meilleurs.</p>
   <div class="kpis" id="kpis"></div>
 </div></header>
 
 <main>
 <section class="band"><div class="wrap main">
   <div>
-    <div class="switch" role="group" aria-label="Formation">
+    <div class="controls">
+    <div class="switch mode" role="group" aria-label="Critère">
+      <button type="button" data-m="notes" aria-pressed="true">Notes</button>
+      <button type="button" data-m="buts" aria-pressed="false">Mode buteurs</button>
+    </div>
+    <div class="switch formation" role="group" aria-label="Formation">
       <button type="button" data-f="442" aria-pressed="true">4-4-2</button>
       <button type="button" data-f="433" aria-pressed="false">4-3-3</button>
       <button type="button" data-f="343" aria-pressed="false">3-4-3</button>
       <button type="button" data-f="532" aria-pressed="false">5-3-2</button>
       <button type="button" data-f="451" aria-pressed="false">4-5-1</button>
+    </div>
     </div>
     <div class="pitch" id="pitch" role="img" aria-label="Terrain avec l'équipe type">
       <i class="ln half"></i><i class="ln circle"></i><i class="ln box t"></i><i class="ln box b"></i><i class="ln six t"></i><i class="ln six b"></i>
@@ -172,13 +181,14 @@ if(page==='stats'){const L=[...document.querySelectorAll('.nav a.l[data-p=stats]
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Le classement par poste</h2>
-  <p class="lead">Les 10 meilleurs à chaque poste. En gras, ceux qui sont dans l'équipe type.</p>
+  <p class="lead" data-mode="notes">Les 10 meilleurs à chaque poste. En gras, ceux qui sont dans l'équipe type.</p>
+  <p class="lead" data-mode="buts" hidden>Les 10 meilleurs buteurs à chaque poste, en buts réels sur une saison. En gras, ceux qui sont dans l'équipe.</p>
   <div class="ranks" id="ranks"></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Comment c'est calculé</h2>
-  <ul class="method">
+  <ul class="method" data-mode="notes">
     <li>Saison 2 des Rois Geeks, saisons 1 à 7 et 9 à 20 de la Coupe, soit 1&nbsp;104 matchs relus un par un. La saison 8 est exclue, elle n'a que 4 journées.</li>
     <li>Note de chaque match sans aucun bonus : on retire le bonus de défense à 4 (+0,5) ou à 5 (+1), le capitaine (+0,5), McDo+, Zahia et Cheat Code. Le malus Suarez (−1) est rendu au joueur visé.</li>
     <li>Moyenne sur les matchs où le joueur a une note. Il faut au moins 5 matchs dans la saison.</li>
@@ -187,20 +197,27 @@ if(page==='stats'){const L=[...document.querySelectorAll('.nav a.l[data-p=stats]
     <li>À moyenne égale, celui qui a joué le plus de matchs passe devant.</li>
     <li>Vérification : sur les saisons 7, 10, 12, 15 et 19, ces moyennes sont les mêmes que la colonne "Moy" de MPG, à 0,1 près.</li>
   </ul>
+  <ul class="method" data-mode="buts" hidden>
+    <li>Saisons 6 à 20 (sans la 8) : le classement « Buteurs » de MPG, saison par saison.</li>
+    <li>Rois Geeks S2 et saisons 1 à 5 : MPG n'a pas ce classement, donc les buteurs sont relus dans les résultats de chaque journée (330 matchs). Le poste des joueurs de ces saisons vient de notre relecture des compos quand on l'a, sinon de leur poste MPG de l'époque.</li>
+    <li>Seuls les buts réels comptent, ceux marqués pendant que le joueur était aligné dans l'équipe MPG. Les buts MPG sont affichés à côté. À égalité de buts réels, celui qui a le plus de buts MPG passe devant.</li>
+    <li>Le poste est celui de MPG : un milieu reste milieu, un défenseur reste défenseur. Le gardien est tiré au sort parmi les 5 meilleurs de l'équipe type, à chaque passage en mode buteurs.</li>
+    <li>Vérification : la somme des buteurs de chaque équipe colle aux « Buts réels » de l'onglet Équipes, à quelques buts près en saison 9 (joueurs disparus de la base MPG).</li>
+  </ul>
   <p class="method"><a class="back" href="index.html">← Les Stats MPG des Geeks</a></p>
 </div></section>
 </main>
 
 <script>
-const D={"seasons": "Rois Geeks S2, Coupe S1-S7 et S9-S20 (S8 exclue)", "min_matchs": 5, "matchs": 1104, "joueurs_saisons_qualifies": 2427, "G": [["Sels", "M. Sels", "Strasbourg", "Geektor", 7, 8, 6.38], ["Ruffier", "", "", "deBogeek FC", 1, 14, 6.25], ["Lecomte", "B. Lecomte", "Montpellier", "AS Geekito", 14, 14, 6.21], ["Risser", "R. Risser", "Lens", "AS Geekito", 19, 14, 6.14], ["Petrovic", "D. Petrovic", "Strasbourg", "Hugeek", 18, 14, 6.14], ["Pelé", "", "", "Geektor", 2, 9, 6.11], ["Bizot", "M. Bizot", "Brest", "Geektor", 15, 14, 6.04], ["Rajkovic", "P. Rajkovic", "Reims", "AS Geekito", 12, 14, 6.04], ["Koffi", "H. Koffi", "Angers", "Hugeek", 19, 12, 6.0], ["Navas", "K. Navas", "Paris", "Jean-Geek", 9, 11, 6.0]], "D": [["Kurzawa", "", "", "AS Geekito", "RG2", 5, 6.6], ["Thiago Silva", "", "", "Ch'tigeek FC", "RG2", 6, 6.42], ["Fabinho", "", "", "Delageek", 2, 13, 6.31], ["Soumaoro", "", "", "Tipifc", 5, 6, 6.17], ["Baysse", "", "", "AS Geekito", 1, 6, 6.17], ["Maxwell", "", "", "deBogeek FC", "RG2", 7, 6.14], ["Meunier", "", "", "AS Geekito", 1, 9, 6.11], ["Marquinhos", "", "", "deBogeek FC", 5, 11, 6.09], ["Hamari Traoré", "Hamari Traoré", "", "Tipifc", 12, 6, 6.08], ["Mendy", "", "", "Geektor", 1, 7, 6.07]], "M": [["Ghezzal", "", "", "Geektor", "RG2", 8, 7.5], ["Terrier", "M. Terrier", "Rennes", "Delageek", 13, 10, 6.75], ["Rabiot", "A. Rabiot", "Marseille", "Tipifc", 18, 10, 6.7], ["Di María", "Á. Di María", "", "Hugeek", 12, 5, 6.7], ["Thomasson", "A. Thomasson", "Strasbourg", "Tipifc", 11, 8, 6.69], ["Savanier", "T. Savanier", "Montpellier", "Delageek", 11, 11, 6.68], ["Boufal", "", "", "deBogeek FC", "RG2", 6, 6.67], ["Payet", "D. Payet", "Marseille", "Geektor", 7, 10, 6.65], ["Matuidi", "", "", "AS Geekito", 2, 8, 6.63], ["Bourigeaud", "B. Bourigeaud", "Rennes", "Ch'tigeek FC", 12, 11, 6.59]], "A": [["Mbappé", "K. Mbappé", "Paris", "AS Geekito", 12, 10, 7.55], ["Neymar", "", "", "Hugeek", 3, 9, 7.44], ["Ibrahimovic", "", "", "deBogeek FC", "RG2", 8, 7.38], ["Greenwood", "M. Greenwood", "Marseille", "Geektor", 19, 9, 6.94], ["Messi", "L. Messi", "Paris", "Jean-Geek", 13, 10, 6.85], ["Cavani", "", "", "Geektor", 3, 11, 6.82], ["Toko-Ekambi", "K. Toko-Ekambi", "Lyon", "Jean-Geek", 12, 5, 6.8], ["Del Castillo", "R. Del Castillo", "Brest", "AS Geekito", 19, 9, 6.78], ["Openda", "L. Openda", "Lens", "deBogeek FC", 14, 12, 6.75], ["Pagis", "P. Pagis", "Lorient", "Jean-Geek", 20, 10, 6.75]]};
+const D={"seasons": "Rois Geeks S2, Coupe S1-S7 et S9-S20 (S8 exclue)", "min_matchs": 5, "matchs": 1104, "joueurs_saisons_qualifies": 2427, "G": [["Sels", "M. Sels", "Strasbourg", "Geektor", 7, 8, 6.38], ["Ruffier", "", "", "deBogeek FC", 1, 14, 6.25], ["Lecomte", "B. Lecomte", "Montpellier", "AS Geekito", 14, 14, 6.21], ["Risser", "R. Risser", "Lens", "AS Geekito", 19, 14, 6.14], ["Petrovic", "D. Petrovic", "Strasbourg", "Hugeek", 18, 14, 6.14], ["Pelé", "", "", "Geektor", 2, 9, 6.11], ["Bizot", "M. Bizot", "Brest", "Geektor", 15, 14, 6.04], ["Rajkovic", "P. Rajkovic", "Reims", "AS Geekito", 12, 14, 6.04], ["Koffi", "H. Koffi", "Angers", "Hugeek", 19, 12, 6.0], ["Navas", "K. Navas", "Paris", "Jean-Geek", 9, 11, 6.0]], "D": [["Kurzawa", "", "", "AS Geekito", "RG2", 5, 6.6], ["Thiago Silva", "", "", "Ch'tigeek FC", "RG2", 6, 6.42], ["Fabinho", "", "", "Delageek", 2, 13, 6.31], ["Soumaoro", "", "", "Tipifc", 5, 6, 6.17], ["Baysse", "", "", "AS Geekito", 1, 6, 6.17], ["Maxwell", "", "", "deBogeek FC", "RG2", 7, 6.14], ["Meunier", "", "", "AS Geekito", 1, 9, 6.11], ["Marquinhos", "", "", "deBogeek FC", 5, 11, 6.09], ["Hamari Traoré", "Hamari Traoré", "", "Tipifc", 12, 6, 6.08], ["Mendy", "", "", "Geektor", 1, 7, 6.07]], "M": [["Ghezzal", "", "", "Geektor", "RG2", 8, 7.5], ["Terrier", "M. Terrier", "Rennes", "Delageek", 13, 10, 6.75], ["Rabiot", "A. Rabiot", "Marseille", "Tipifc", 18, 10, 6.7], ["Di María", "Á. Di María", "", "Hugeek", 12, 5, 6.7], ["Thomasson", "A. Thomasson", "Strasbourg", "Tipifc", 11, 8, 6.69], ["Savanier", "T. Savanier", "Montpellier", "Delageek", 11, 11, 6.68], ["Boufal", "", "", "deBogeek FC", "RG2", 6, 6.67], ["Payet", "D. Payet", "Marseille", "Geektor", 7, 10, 6.65], ["Matuidi", "", "", "AS Geekito", 2, 8, 6.63], ["Bourigeaud", "B. Bourigeaud", "Rennes", "Ch'tigeek FC", 12, 11, 6.59]], "A": [["Mbappé", "K. Mbappé", "Paris", "AS Geekito", 12, 10, 7.55], ["Neymar", "", "", "Hugeek", 3, 9, 7.44], ["Ibrahimovic", "", "", "deBogeek FC", "RG2", 8, 7.38], ["Greenwood", "M. Greenwood", "Marseille", "Geektor", 19, 9, 6.94], ["Messi", "L. Messi", "Paris", "Jean-Geek", 13, 10, 6.85], ["Cavani", "", "", "Geektor", 3, 11, 6.82], ["Toko-Ekambi", "K. Toko-Ekambi", "Lyon", "Jean-Geek", 12, 5, 6.8], ["Del Castillo", "R. Del Castillo", "Brest", "AS Geekito", 19, 9, 6.78], ["Openda", "L. Openda", "Lens", "deBogeek FC", 14, 12, 6.75], ["Pagis", "P. Pagis", "Lorient", "Jean-Geek", 20, 10, 6.75]], "buts": {"D": [["Maouassa", "Faitout Maouassa", "", "AS Geekito", 14, 0, 4], ["Marquinhos", "Marquinhos", "", "deBogeek FC", 11, 1, 3], ["Jubal", "Jubal", "", "AS Geekito", 18, 1, 3], ["Glik", "Glik", "", "deBogeek FC", 1, 0, 3], ["Fabinho", "Fabinho", "", "Delageek", 1, 0, 3], ["Cresswell", "Charlie Cresswell", "", "Delageek", 18, 0, 3], ["Meunier", "Meunier", "", "Hugeek", 3, 0, 3], ["Aguerd", "Nayef Aguerd", "", "deBogeek FC", 11, 2, 2], ["Traoré", "Hamari Traoré", "", "Tipifc", 12, 2, 2], ["Theate", "Arthur Theate", "", "deBogeek FC", 14, 2, 2]], "M": [["Thauvin", "Thauvin", "", "Jean-Geek", 4, 0, 12], ["Terrier", "Martin Terrier", "", "Geektor", 12, 1, 10], ["Rony Lopes", "Rony Lopes", "", "deBogeek FC", 4, 0, 9], ["Khazri", "Khazri", "", "Jean-Geek", 5, 0, 8], ["Paquetá", "Lucas Paquetá", "", "deBogeek FC", 10, 0, 7], ["Tolisso", "Corentin Tolisso", "", "Hugeek", 20, 0, 7], ["Bourigeaud", "Benjamin Bourigeaud", "", "Ch'tigeek FC", 12, 1, 6], ["Davitashvili", "Zuriko Davitashvili", "", "AS Geekito", 17, 1, 6], ["Rabiot", "Adrien Rabiot", "", "Tipifc", 18, 1, 6], ["Ben Arfa", "Ben Arfa", "", "Delageek", "RG2", 1, 6]], "A": [["Cavani", "Cavani", "", "Geektor", 1, 0, 15], ["Mbappé", "Kylian Mbappé", "", "AS Geekito", 12, 0, 15], ["Ibrahimovic", "Ibrahimovic", "", "deBogeek FC", "RG2", 0, 14], ["Dembele", "Moussa Dembele", "", "Geektor", 12, 0, 13], ["Lacazette", "Alexandre Lacazette", "", "Delageek", 14, 1, 12], ["Wahi", "Elye Wahi", "", "Jean-Geek", 14, 1, 11], ["David", "Jonathan David", "", "Ch'tigeek FC", 16, 1, 11], ["Ben Yedder", "Wissam Ben Yedder", "", "Hugeek", 12, 0, 11], ["Openda", "Loïs Openda", "", "deBogeek FC", 14, 0, 11], ["Lepaul", "Estéban Lepaul", "", "deBogeek FC", 20, 0, 11]], "seasons": ["RG2", 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]}};
 const COL={"AS Geekito":"#c9971a","Geektor":"#d0021b","Jean-Geek":"#1f4fd1","Delageek":"#17855a","deBogeek FC":"#7a3fb8","Ch'tigeek FC":"#ec6c12","Hugeek":"#1aa7b8","Tipifc":"#d6408f"};
-const fr=n=>n.toFixed(2).replace('.',',');const BUTS=D.mode==='buts';const val=p=>BUTS?String(p.m):fr(p.m);
+const fr=n=>n.toFixed(2).replace('.',',');let BUTS=false,GK=0,FORM='442';const X=()=>BUTS?D.buts:D;const val=p=>BUTS?(p.gk?'0':String(p.m)):fr(p.m);
 const P=r=>({n:r[0],full:r[1],club:r[2],o:r[3],S:r[4],c:r[5],m:r[6]});
 const sl=S=>S==='RG2'?'Rois Geeks S2':'saison '+S;const ss=S=>S==='RG2'?'RG2':'S'+S;
 const F={"442":{D:4,M:4,A:2},"433":{D:4,M:3,A:3},"343":{D:3,M:4,A:3},"532":{D:5,M:3,A:2},"451":{D:4,M:5,A:1}};
 const Y={G:87,D:68,M:41,A:17};
-document.getElementById('kpis').innerHTML=(BUTS?[[D.seasons.length,'saisons lues'],['<span id="kxi"></span>','buts réels pour ce onze'],['<span id="kmpg"></span>','buts MPG en plus'],['0','gardien']]:[[D.matchs,'matchs relus'],[20,'saisons'],[D.joueurs_saisons_qualifies.toLocaleString('fr-FR'),'saisons de joueurs à 5 matchs ou plus'],['0','bonus comptés']]).map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
-function xi(f){const t=F[f];return {G:BUTS?[]:[P(D.G[0])],D:D.D.slice(0,t.D).map(P),M:D.M.slice(0,t.M).map(P),A:D.A.slice(0,t.A).map(P)}}
+const kpis=()=>document.getElementById('kpis').innerHTML=(BUTS?[[D.buts.seasons.length,'saisons lues'],['<span id="kxi"></span>','buts réels pour ce onze'],['<span id="kmpg"></span>','buts MPG en plus'],['<span id="kgk"></span>','gardien tiré au sort']]:[[D.matchs,'matchs relus'],[20,'saisons'],[D.joueurs_saisons_qualifies.toLocaleString('fr-FR'),'saisons de joueurs à 5 matchs ou plus'],['0','bonus comptés']]).map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+function xi(f){const t=F[f],S=X();return {G:[BUTS?Object.assign(P(D.G[GK]),{gk:1}):P(D.G[0])],D:S.D.slice(0,t.D).map(P),M:S.M.slice(0,t.M).map(P),A:S.A.slice(0,t.A).map(P)}}
 function xs(n){if(n===1)return[50];if(n===2)return[32,68];if(n===3)return[18,50,82];if(n===4)return[13,37,63,87];return[10,30,50,70,90]}
 const pitch=document.getElementById('pitch');
 function draw(f){
@@ -208,10 +225,10 @@ function draw(f){
   const all=[];
   for(const L of ['G','D','M','A']){const ps=team[L];const x=xs(ps.length);
     ps.forEach((p,i)=>{all.push(p);const d=document.createElement('div');d.className='pl'+(ps.length===5?' n5':'');d.style.left=x[i]+'%';d.style.top=(Y[L]-(ps.length===5&&(i===0||i===4)?(L==='D'?6:4):0))+'%';
-      d.innerHTML=`<div class="tok" style="background:${COL[p.o]}">${val(p)}</div><div class="nm">${p.n}</div><div class="sub">${ss(p.S)} · ${BUTS?(p.c?'+'+p.c+' MPG · ':''):p.c+' m · '}${p.o}</div>`;
+      d.innerHTML=`<div class="tok" style="background:${COL[p.o]}">${val(p)}</div><div class="nm">${p.n}</div><div class="sub">${ss(p.S)} · ${BUTS?(p.gk?'tiré au sort · ':p.c?'+'+p.c+' MPG · ':''):p.c+' m · '}${p.o}</div>`;
       pitch.appendChild(d);});}
   pitch.setAttribute('aria-label',(BUTS?'Équipe des buteurs en ':'Équipe type en ')+f.split('').join('-')+' : '+all.map(p=>p.n+' ('+p.o+', '+sl(p.S)+', '+val(p)+(BUTS?' buts':'')+')').join(', '));
-  if(BUTS){document.getElementById('kxi').textContent=all.reduce((a,p)=>a+p.m,0);document.getElementById('kmpg').textContent=all.reduce((a,p)=>a+p.c,0);}
+  if(BUTS){const fp=all.filter(p=>!p.gk);document.getElementById('kgk').textContent=(all.find(p=>p.gk)||{}).n||'';document.getElementById('kxi').textContent=fp.reduce((a,p)=>a+p.m,0);document.getElementById('kmpg').textContent=fp.reduce((a,p)=>a+p.c,0);}
   const cnt={};Object.keys(COL).forEach(k=>cnt[k]=[]);all.forEach(p=>cnt[p.o].push(p));
   const ord=Object.keys(COL).sort((a,b)=>cnt[b].length-cnt[a].length||a.localeCompare(b));
   document.getElementById('count').innerHTML=ord.map(k=>`<div class="br"><span><i class="dot" style="background:${COL[k]}"></i>${k}</span><div class="t">${cnt[k].map(()=>`<i style="background:${COL[k]}"></i>`).join('')}</div><b>${cnt[k].length}</b></div>`).join('');
@@ -220,9 +237,11 @@ function draw(f){
   document.getElementById('who').innerHTML=all.map(p=>`<li><i class="dot" style="background:${COL[p.o]}"></i><span>${p.full||p.n}</span><small>${p.o} · ${sl(p.S)}</small></li>`).join('');
   const inXI=new Set(all.map(p=>p.n));
   const T={G:'Gardiens',D:'Défenseurs',M:'Milieux',A:'Attaquants'};
-  document.getElementById('ranks').innerHTML=(BUTS?['D','M','A']:['G','D','M','A']).map(L=>`<div class="rk"><h3>${T[L]}</h3><ol>${D[L].map(P).map(p=>`<li class="${inXI.has(p.n)?'in':''}">${p.full||p.n}${inXI.has(p.n)?'<span class="tag">XI</span>':''}<b>${val(p)}</b><small><i class="dot" style="background:${COL[p.o]}"></i>${p.o} · ${sl(p.S)} · ${BUTS?p.c+' but'+(p.c>1?'s':'')+' MPG':p.c+' matchs'}</small></li>`).join('')}</ol></div>`).join('');
+  document.getElementById('ranks').innerHTML=(BUTS?['D','M','A']:['G','D','M','A']).map(L=>`<div class="rk"><h3>${T[L]}</h3><ol>${X()[L].map(P).map(p=>`<li class="${inXI.has(p.n)?'in':''}">${p.full||p.n}${inXI.has(p.n)?'<span class="tag">XI</span>':''}<b>${val(p)}</b><small><i class="dot" style="background:${COL[p.o]}"></i>${p.o} · ${sl(p.S)} · ${BUTS?p.c+' but'+(p.c>1?'s':'')+' MPG':p.c+' matchs'}</small></li>`).join('')}</ol></div>`).join('');
 }
-document.querySelectorAll('.switch button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
-draw('442');
+document.querySelectorAll('.formation button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.formation button').forEach(x=>x.setAttribute('aria-pressed',x===b));FORM=b.dataset.f;draw(FORM)}));
+function setMode(m){BUTS=m==='buts';if(BUTS)GK=Math.floor(Math.random()*Math.min(5,D.G.length));document.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));document.querySelectorAll('[data-mode]').forEach(e=>e.hidden=e.dataset.mode!==m);document.querySelector('h1').textContent=BUTS?"L'équipe des buteurs":"L'équipe type de la Geek";document.title=BUTS?"L'équipe des buteurs de la Geek":"L'équipe type de la Geek";kpis();draw(FORM);try{history.replaceState(null,'',BUTS?'#buteurs':location.pathname+location.search)}catch(e){}}
+document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+setMode(location.hash==='#buteurs'?'buts':'notes');
 </script>
 </body></html>
