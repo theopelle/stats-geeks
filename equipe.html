@@ -113,6 +113,7 @@ h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:6px}
     <li><a class="l" href="index.html#branlees" data-p="stats">Branlées</a></li>
     <li><a class="l" href="index.html#baton" data-p="stats">Bâton</a></li>
     <li><a class="l" href="equipe.html" data-p="equipe">Équipe type</a></li>
+    <li><a class="l" href="buteurs.html" data-p="buteurs">Buteurs</a></li>
   </ul>
   <button type="button" class="burger" aria-expanded="false" aria-controls="navlist" aria-label="Ouvrir le menu">
     <svg class="bars-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -136,7 +137,7 @@ bg.addEventListener('click',()=>{const o=!nav.classList.contains('open');nav.cla
 nav.querySelectorAll('a.l').forEach(a=>a.addEventListener('click',close));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();bg.focus()}});
 document.addEventListener('click',e=>{if(!nav.contains(e.target))close()});
-const page=r.dataset.page;document.querySelectorAll('.nav a.l').forEach(a=>{if(a.dataset.p===page&&page==='equipe')a.setAttribute('aria-current','page')});
+const page=r.dataset.page;document.querySelectorAll('.nav a.l').forEach(a=>{if(a.dataset.p===page&&page!=='stats')a.setAttribute('aria-current','page')});
 if(page==='stats'){const L=[...document.querySelectorAll('.nav a.l[data-p=stats]')];const H=a=>'#'+a.getAttribute('href').split('#')[1];L.forEach(a=>a.setAttribute('href',H(a)));L.forEach(a=>a.addEventListener('click',ev=>{const s=document.getElementById(a.getAttribute('href').slice(1));if(!s)return;ev.preventDefault();s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});try{history.replaceState(null,'',a.getAttribute('href'))}catch(e){}}));const spy=()=>{let cur=null;L.forEach(a=>{const s=document.getElementById(a.getAttribute('href').slice(1));if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=a});L.forEach(a=>a.toggleAttribute('aria-current',a===cur))};addEventListener('scroll',spy,{passive:true});spy()}
 })();
 </script>
@@ -193,13 +194,13 @@ if(page==='stats'){const L=[...document.querySelectorAll('.nav a.l[data-p=stats]
 <script>
 const D={"seasons": "Rois Geeks S2, Coupe S1-S7 et S9-S20 (S8 exclue)", "min_matchs": 5, "matchs": 1104, "joueurs_saisons_qualifies": 2427, "G": [["Sels", "M. Sels", "Strasbourg", "Geektor", 7, 8, 6.38], ["Ruffier", "", "", "deBogeek FC", 1, 14, 6.25], ["Lecomte", "B. Lecomte", "Montpellier", "AS Geekito", 14, 14, 6.21], ["Risser", "R. Risser", "Lens", "AS Geekito", 19, 14, 6.14], ["Petrovic", "D. Petrovic", "Strasbourg", "Hugeek", 18, 14, 6.14], ["Pelé", "", "", "Geektor", 2, 9, 6.11], ["Bizot", "M. Bizot", "Brest", "Geektor", 15, 14, 6.04], ["Rajkovic", "P. Rajkovic", "Reims", "AS Geekito", 12, 14, 6.04], ["Koffi", "H. Koffi", "Angers", "Hugeek", 19, 12, 6.0], ["Navas", "K. Navas", "Paris", "Jean-Geek", 9, 11, 6.0]], "D": [["Kurzawa", "", "", "AS Geekito", "RG2", 5, 6.6], ["Thiago Silva", "", "", "Ch'tigeek FC", "RG2", 6, 6.42], ["Fabinho", "", "", "Delageek", 2, 13, 6.31], ["Soumaoro", "", "", "Tipifc", 5, 6, 6.17], ["Baysse", "", "", "AS Geekito", 1, 6, 6.17], ["Maxwell", "", "", "deBogeek FC", "RG2", 7, 6.14], ["Meunier", "", "", "AS Geekito", 1, 9, 6.11], ["Marquinhos", "", "", "deBogeek FC", 5, 11, 6.09], ["Hamari Traoré", "Hamari Traoré", "", "Tipifc", 12, 6, 6.08], ["Mendy", "", "", "Geektor", 1, 7, 6.07]], "M": [["Ghezzal", "", "", "Geektor", "RG2", 8, 7.5], ["Terrier", "M. Terrier", "Rennes", "Delageek", 13, 10, 6.75], ["Rabiot", "A. Rabiot", "Marseille", "Tipifc", 18, 10, 6.7], ["Di María", "Á. Di María", "", "Hugeek", 12, 5, 6.7], ["Thomasson", "A. Thomasson", "Strasbourg", "Tipifc", 11, 8, 6.69], ["Savanier", "T. Savanier", "Montpellier", "Delageek", 11, 11, 6.68], ["Boufal", "", "", "deBogeek FC", "RG2", 6, 6.67], ["Payet", "D. Payet", "Marseille", "Geektor", 7, 10, 6.65], ["Matuidi", "", "", "AS Geekito", 2, 8, 6.63], ["Bourigeaud", "B. Bourigeaud", "Rennes", "Ch'tigeek FC", 12, 11, 6.59]], "A": [["Mbappé", "K. Mbappé", "Paris", "AS Geekito", 12, 10, 7.55], ["Neymar", "", "", "Hugeek", 3, 9, 7.44], ["Ibrahimovic", "", "", "deBogeek FC", "RG2", 8, 7.38], ["Greenwood", "M. Greenwood", "Marseille", "Geektor", 19, 9, 6.94], ["Messi", "L. Messi", "Paris", "Jean-Geek", 13, 10, 6.85], ["Cavani", "", "", "Geektor", 3, 11, 6.82], ["Toko-Ekambi", "K. Toko-Ekambi", "Lyon", "Jean-Geek", 12, 5, 6.8], ["Del Castillo", "R. Del Castillo", "Brest", "AS Geekito", 19, 9, 6.78], ["Openda", "L. Openda", "Lens", "deBogeek FC", 14, 12, 6.75], ["Pagis", "P. Pagis", "Lorient", "Jean-Geek", 20, 10, 6.75]]};
 const COL={"AS Geekito":"#c9971a","Geektor":"#d0021b","Jean-Geek":"#1f4fd1","Delageek":"#17855a","deBogeek FC":"#7a3fb8","Ch'tigeek FC":"#ec6c12","Hugeek":"#1aa7b8","Tipifc":"#d6408f"};
-const fr=n=>n.toFixed(2).replace('.',',');
+const fr=n=>n.toFixed(2).replace('.',',');const BUTS=D.mode==='buts';const val=p=>BUTS?String(p.m):fr(p.m);
 const P=r=>({n:r[0],full:r[1],club:r[2],o:r[3],S:r[4],c:r[5],m:r[6]});
 const sl=S=>S==='RG2'?'Rois Geeks S2':'saison '+S;const ss=S=>S==='RG2'?'RG2':'S'+S;
 const F={"442":{D:4,M:4,A:2},"433":{D:4,M:3,A:3},"343":{D:3,M:4,A:3},"532":{D:5,M:3,A:2},"451":{D:4,M:5,A:1}};
 const Y={G:87,D:68,M:41,A:17};
-document.getElementById('kpis').innerHTML=[[D.matchs,'matchs relus'],[20,'saisons'],[D.joueurs_saisons_qualifies.toLocaleString('fr-FR'),'saisons de joueurs à 5 matchs ou plus'],['0','bonus comptés']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
-function xi(f){const t=F[f];return {G:[P(D.G[0])],D:D.D.slice(0,t.D).map(P),M:D.M.slice(0,t.M).map(P),A:D.A.slice(0,t.A).map(P)}}
+document.getElementById('kpis').innerHTML=(BUTS?[[D.seasons.length,'saisons lues'],['<span id="kxi"></span>','buts réels pour ce onze'],['<span id="kmpg"></span>','buts MPG en plus'],['0','gardien']]:[[D.matchs,'matchs relus'],[20,'saisons'],[D.joueurs_saisons_qualifies.toLocaleString('fr-FR'),'saisons de joueurs à 5 matchs ou plus'],['0','bonus comptés']]).map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+function xi(f){const t=F[f];return {G:BUTS?[]:[P(D.G[0])],D:D.D.slice(0,t.D).map(P),M:D.M.slice(0,t.M).map(P),A:D.A.slice(0,t.A).map(P)}}
 function xs(n){if(n===1)return[50];if(n===2)return[32,68];if(n===3)return[18,50,82];if(n===4)return[13,37,63,87];return[10,30,50,70,90]}
 const pitch=document.getElementById('pitch');
 function draw(f){
@@ -207,9 +208,10 @@ function draw(f){
   const all=[];
   for(const L of ['G','D','M','A']){const ps=team[L];const x=xs(ps.length);
     ps.forEach((p,i)=>{all.push(p);const d=document.createElement('div');d.className='pl'+(ps.length===5?' n5':'');d.style.left=x[i]+'%';d.style.top=(Y[L]-(ps.length===5&&(i===0||i===4)?(L==='D'?6:4):0))+'%';
-      d.innerHTML=`<div class="tok" style="background:${COL[p.o]}">${fr(p.m)}</div><div class="nm">${p.n}</div><div class="sub">${ss(p.S)} · ${p.c} m · ${p.o}</div>`;
+      d.innerHTML=`<div class="tok" style="background:${COL[p.o]}">${val(p)}</div><div class="nm">${p.n}</div><div class="sub">${ss(p.S)} · ${BUTS?(p.c?'+'+p.c+' MPG · ':''):p.c+' m · '}${p.o}</div>`;
       pitch.appendChild(d);});}
-  pitch.setAttribute('aria-label','Équipe type en '+f.split('').join('-')+' : '+all.map(p=>p.n+' ('+p.o+', '+sl(p.S)+', '+fr(p.m)+')').join(', '));
+  pitch.setAttribute('aria-label',(BUTS?'Équipe des buteurs en ':'Équipe type en ')+f.split('').join('-')+' : '+all.map(p=>p.n+' ('+p.o+', '+sl(p.S)+', '+val(p)+(BUTS?' buts':'')+')').join(', '));
+  if(BUTS){document.getElementById('kxi').textContent=all.reduce((a,p)=>a+p.m,0);document.getElementById('kmpg').textContent=all.reduce((a,p)=>a+p.c,0);}
   const cnt={};Object.keys(COL).forEach(k=>cnt[k]=[]);all.forEach(p=>cnt[p.o].push(p));
   const ord=Object.keys(COL).sort((a,b)=>cnt[b].length-cnt[a].length||a.localeCompare(b));
   document.getElementById('count').innerHTML=ord.map(k=>`<div class="br"><span><i class="dot" style="background:${COL[k]}"></i>${k}</span><div class="t">${cnt[k].map(()=>`<i style="background:${COL[k]}"></i>`).join('')}</div><b>${cnt[k].length}</b></div>`).join('');
@@ -218,7 +220,7 @@ function draw(f){
   document.getElementById('who').innerHTML=all.map(p=>`<li><i class="dot" style="background:${COL[p.o]}"></i><span>${p.full||p.n}</span><small>${p.o} · ${sl(p.S)}</small></li>`).join('');
   const inXI=new Set(all.map(p=>p.n));
   const T={G:'Gardiens',D:'Défenseurs',M:'Milieux',A:'Attaquants'};
-  document.getElementById('ranks').innerHTML=['G','D','M','A'].map(L=>`<div class="rk"><h3>${T[L]}</h3><ol>${D[L].map(P).map(p=>`<li class="${inXI.has(p.n)?'in':''}">${p.full||p.n}${inXI.has(p.n)?'<span class="tag">XI</span>':''}<b>${fr(p.m)}</b><small><i class="dot" style="background:${COL[p.o]}"></i>${p.o} · ${sl(p.S)} · ${p.c} matchs</small></li>`).join('')}</ol></div>`).join('');
+  document.getElementById('ranks').innerHTML=(BUTS?['D','M','A']:['G','D','M','A']).map(L=>`<div class="rk"><h3>${T[L]}</h3><ol>${D[L].map(P).map(p=>`<li class="${inXI.has(p.n)?'in':''}">${p.full||p.n}${inXI.has(p.n)?'<span class="tag">XI</span>':''}<b>${val(p)}</b><small><i class="dot" style="background:${COL[p.o]}"></i>${p.o} · ${sl(p.S)} · ${BUTS?p.c+' but'+(p.c>1?'s':'')+' MPG':p.c+' matchs'}</small></li>`).join('')}</ol></div>`).join('');
 }
 document.querySelectorAll('.switch button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
 draw('442');
