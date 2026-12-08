@@ -97,9 +97,9 @@ const rich=s=>{let t=esc(s).replace(/\s{2,}/g,' ').replace(/^(-?[\d][\d,.\/]*)/,
 .nav svg{width:22px;height:22px}
 :root[data-theme=dark] .nav .moon,:root:not([data-theme=dark]) .nav .sun{display:none}
 [id]{scroll-margin-top:104px}
-.nav .sub{padding:4px 0;background:light-dark(#232323,#151517);border-top:1px solid rgba(255,255,255,.08)}
-.nav .sub ul{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);flex:none}
-.nav .sub li{flex:none}
+.nav .subnav{padding:4px 0;background:light-dark(#232323,#151517);border-top:1px solid rgba(255,255,255,.08)}
+.nav .subnav ul{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);flex:none}
+.nav .subnav li{flex:none}
 .nav a.s{display:block;color:#bdbbb4;text-decoration:none;font-weight:600;font-size:13px;padding:5px 10px;white-space:nowrap;border-bottom:2px solid transparent}
 .nav a.s:hover,.nav a.s[aria-current]{color:#fff;border-bottom-color:var(--gold)}
 .nav a.s:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
@@ -110,7 +110,7 @@ const rich=s=>{let t=esc(s).replace(/\s{2,}/g,' ').replace(/^(-?[\d][\d,.\/]*)/,
 .nav .burger{display:grid;order:3}
 .nav .in ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:light-dark(#141414,#0b0b0c);border-bottom:3px solid var(--red);padding:6px max(5vw,16px) 12px;overflow:visible;box-shadow:0 12px 24px rgba(0,0,0,.35)}
 .nav.open .in ul{display:flex}
-.nav .sub ul{display:flex;position:static;flex-direction:row;padding:0 max(5vw,16px);box-shadow:none;border:0;background:none;overflow-x:auto}
+.nav .subnav ul{display:flex;position:static;flex-direction:row;padding:0 max(5vw,16px);box-shadow:none;border:0;background:none;overflow-x:auto}
 .nav a.l{font-size:17px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.1);margin:0}
 .nav li:last-child a.l{border-bottom:0}
 .nav a.l[aria-current]{color:var(--gold);border-bottom-color:rgba(255,255,255,.1)}
@@ -133,7 +133,7 @@ const rich=s=>{let t=esc(s).replace(/\s{2,}/g,' ').replace(/^(-?[\d][\d,.\/]*)/,
     <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
 </div>
-<div class="sub" data-pages="stats equipe" hidden><ul>
+<div class="subnav" data-pages="stats equipe" hidden><ul>
     <li><a class="s" href="mpg.html#classement" data-p="stats">Classement</a></li>
     <li><a class="s" href="mpg.html#records" data-p="stats">Records</a></li>
     <li><a class="s" href="mpg.html#series" data-p="stats">Séries</a></li>
@@ -141,7 +141,7 @@ const rich=s=>{let t=esc(s).replace(/\s{2,}/g,' ').replace(/^(-?[\d][\d,.\/]*)/,
     <li><a class="s" href="mpg.html#baton" data-p="stats">Bâton</a></li>
     <li><a class="s" href="equipe.html" data-p="equipe">Équipe type</a></li>
 </ul></div>
-<div class="sub" data-pages="pronos" hidden><ul>
+<div class="subnav" data-pages="pronos" hidden><ul>
     <li><a class="s" href="pronos.html#etapes" data-p="pronos">Victoires d'étape</a></li>
     <li><a class="s" href="pronos.html#totaux" data-p="pronos">Toupils et EDC</a></li>
     <li><a class="s" href="pronos.html#records" data-p="pronos">Records</a></li>
@@ -163,7 +163,7 @@ nav.querySelectorAll('a.l').forEach(a=>a.addEventListener('click',close));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();bg.focus()}});
 document.addEventListener('click',e=>{if(!nav.contains(e.target))close()});
 const page=r.dataset.page;document.querySelectorAll('.nav a.l').forEach(a=>{if(a.dataset.p.split(' ').includes(page))a.setAttribute('aria-current','page')});
-const sub=[...nav.querySelectorAll('.sub')].find(x=>x.dataset.pages.split(' ').includes(page));
+const sub=[...nav.querySelectorAll('.subnav')].find(x=>x.dataset.pages.split(' ').includes(page));
 if(sub){sub.hidden=false;const mine=[...sub.querySelectorAll('a.s')].filter(a=>a.dataset.p===page);
 const L=mine.filter(a=>a.getAttribute('href').includes('#'));mine.filter(a=>!L.includes(a)).forEach(a=>a.setAttribute('aria-current','page'));
 const id=a=>a.getAttribute('href').split('#')[1];
