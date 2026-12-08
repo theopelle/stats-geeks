@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="equipe"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'équipe type de la Geek</title>
+<meta name="claude:search" content="Équipe type de tous les temps d'une ligue MPG entre amis : le meilleur onze en 4-4-2, 4-3-3, 3-4-3, 5-3-2 ou 4-5-1 selon la moyenne des notes sans bonus, avec qui a fourni le plus de joueurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE fight-night almanac between friends, honest numbers with a grin
+   IDEA the league's dream team drawn on a pitch, each player in the colour of the manager who owned him
+   PICTURE a vertical pitch with 11 tokens, a formation switch, then bars of who supplied most players
+   COLOUR and TYPE white paper, black ink, poster red band, grass green pitch; Anton + Inter
+   LAYOUT red header; pitch left, counter right; per-position rankings below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#f1efe9);--mute:light-dark(#5d5d5d,#a7a6a1);--rule:light-dark(#dedede,#2c2d31);--red:#d0021b;--gold:#c9971a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:6px}
+.lead{margin:0 0 18px;color:var(--mute);max-width:70ch}
+.top{background:var(--red);color:#fff}
+.top p{margin:12px 0 0;font-size:17px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin-top:22px;max-width:760px}
+.kpis div{border-top:2px solid rgba(255,255,255,.6);padding-top:8px;font-size:14px}
+.kpis b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.1}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.switch{display:inline-flex;flex-wrap:wrap;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.switch button{font:inherit;font-weight:800;font-size:15px;border:0;background:transparent;color:var(--ink);padding:8px 16px;cursor:pointer;min-height:44px}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.switch button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.pitch{position:relative;max-width:600px;aspect-ratio:68/92;border-radius:12px;overflow:hidden;
+  background:repeating-linear-gradient(180deg,#2f7d3b 0 8.33%,#2a7236 8.33% 16.66%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.75)}
+.pitch .ln{position:absolute;border:2px solid rgba(255,255,255,.7);pointer-events:none}
+.half{left:0;right:0;top:50%;border-width:2px 0 0 0!important}
+.circle{left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
+.box{left:22%;right:22%;height:15%;}
+.box.b{bottom:0;border-bottom:0!important}.box.t{top:0;border-top:0!important}
+.six{left:37%;right:37%;height:6%}
+.six.b{bottom:0;border-bottom:0!important}.six.t{top:0;border-top:0!important}
+.pl{position:absolute;transform:translate(-50%,-50%);width:23%;text-align:center;color:#fff;transition:left .35s ease,top .35s ease}
+.tok{width:clamp(44px,8.5vw,64px);aspect-ratio:1;margin:0 auto 4px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;
+  font-family:Anton,Impact,sans-serif;font-size:clamp(17px,2.6vw,24px);box-shadow:0 2px 6px rgba(0,0,0,.35);text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.nm{font-weight:800;font-size:clamp(12px,1.6vw,15px);line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{display:inline-block;max-width:100%;background:rgba(0,0,0,.4);border-radius:3px;padding:0 4px;font-size:clamp(10px,1.3vw,12px);line-height:1.2;opacity:.92;text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl.n5{width:19%}.pl.n5 .tok{width:clamp(38px,7.2vw,58px)}
+@media (prefers-reduced-motion:reduce){.pl{transition:none}}
+.side h2{font-family:inherit;line-height:1.3;margin:0 0 10px;font-size:20px;font-weight:800}
+.br{display:grid;grid-template-columns:8.5em minmax(0,1fr) 1.6em;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
+.br .t{height:24px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:3px;overflow:hidden;display:flex;gap:2px}
+.br .t i{display:block;height:100%;width:calc((100% - 8px)/5)}
+.br b{text-align:right;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px}
+.br span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none;vertical-align:-1px;margin-right:6px}
+.verdict{margin:14px 0 0;font-size:15px}
+.who{margin-top:22px;font-size:14px}
+.who li{padding:4px 0;border-bottom:1px solid var(--rule);list-style:none;display:flex;gap:8px;align-items:baseline}
+.who ul{margin:0;padding:0}
+.who small{color:var(--mute);margin-left:auto;white-space:nowrap}
+.ranks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 30px}
+.rk{border-top:4px solid var(--ink);padding-top:10px}
+.rk h3{margin:0 0 6px;font-size:20px;font-weight:800}
+.rk ol{margin:0;padding-left:22px;font-size:14px}
+.rk li{padding:4px 0;border-bottom:1px solid var(--rule)}
+.rk li b{float:right;font-variant-numeric:tabular-nums;margin-left:8px}
+.rk li small{color:var(--mute);display:block}
+.rk li.in{font-weight:700}
+.rk li.in::marker{color:var(--red)}
+.tag{font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:3px;padding:0 5px;margin-left:4px;vertical-align:1px}
+.method{font-size:14px;color:var(--mute);max-width:80ch}
+.method li{margin:4px 0}
+.back{color:inherit;font-weight:600}
+@media (max-width:900px){.main{grid-template-columns:1fr}.ranks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ranks{grid-template-columns:1fr}.br{grid-template-columns:7em minmax(0,1fr) 1.4em}}
+</style></head>
+<body>
+<style>
+.nav{position:sticky;top:0;z-index:50;background:light-dark(#141414,#0b0b0c);color:#fff;border-bottom:3px solid var(--red)}
+.nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 max(5vw,16px) 0 max(5vw,16px);min-height:52px}
+.nav .brand{font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.02em;color:#fff;text-decoration:none;margin-right:10px;white-space:nowrap}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.l{display:block;color:#d9d7d0;text-decoration:none;font-weight:700;font-size:14px;padding:14px 10px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px}
+.nav a.l:hover,.nav a.l[aria-current]{color:#fff;border-bottom-color:var(--gold)}
+.nav a.l:focus-visible,.nav button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.nav button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.nav button:hover{background:rgba(255,255,255,.12)}
+.nav svg{width:22px;height:22px}
+:root[data-theme=dark] .nav .moon,:root:not([data-theme=dark]) .nav .sun{display:none}
+[id]{scroll-margin-top:64px}
+</style>
+<nav class="nav" aria-label="Sections"><div class="in">
+  <a class="brand" href="index.html">LA GEEK</a>
+  <ul>
+    <li><a class="l" href="index.html#classement" data-p="stats">Classement</a></li>
+    <li><a class="l" href="index.html#records" data-p="stats">Records</a></li>
+    <li><a class="l" href="index.html#series" data-p="stats">Séries</a></li>
+    <li><a class="l" href="index.html#branlees" data-p="stats">Branlées</a></li>
+    <li><a class="l" href="index.html#baton" data-p="stats">Bâton</a></li>
+    <li><a class="l" href="equipe.html" data-p="equipe">Équipe type</a></li>
+  </ul>
+  <button type="button" id="theme" aria-label="Passer en mode sombre">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div></nav>
+<script>
+(()=>{const r=document.documentElement,b=document.getElementById('theme');
+const get=()=>{try{return localStorage.getItem('geek-theme')}catch(e){return null}};
+const set=t=>{try{localStorage.setItem('geek-theme',t)}catch(e){}};
+const apply=t=>{r.dataset.theme=t;b.setAttribute('aria-label',t==='dark'?'Passer en mode clair':'Passer en mode sombre')};
+apply(get()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+b.addEventListener('click',()=>{const t=r.dataset.theme==='dark'?'light':'dark';apply(t);set(t)});
+const page=r.dataset.page;document.querySelectorAll('.nav a.l').forEach(a=>{if(a.dataset.p===page&&page==='equipe')a.setAttribute('aria-current','page')});
+if(page==='stats'){const L=[...document.querySelectorAll('.nav a.l[data-p=stats]')];const H=a=>'#'+a.getAttribute('href').split('#')[1];L.forEach(a=>a.setAttribute('href',H(a)));L.forEach(a=>a.addEventListener('click',ev=>{const s=document.getElementById(a.getAttribute('href').slice(1));if(!s)return;ev.preventDefault();s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});try{history.replaceState(null,'',a.getAttribute('href'))}catch(e){}}));const spy=()=>{let cur=null;L.forEach(a=>{const s=document.getElementById(a.getAttribute('href').slice(1));if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=a});L.forEach(a=>a.toggleAttribute('aria-current',a===cur))};addEventListener('scroll',spy,{passive:true});spy()}
+})();
+</script>
+
+<header class="band top"><div class="wrap">
+  <h1>L'équipe type de la Geek</h1>
+  <p>Le meilleur onze de l'histoire de la Coupe de la Geek, saisons 1 à 20, plus la saison 2 des Rois Geeks. Chaque joueur est classé sur sa moyenne de notes, sans aucun bonus, sur une saison d'au moins 5 matchs. Un joueur n'apparaît qu'une fois, avec sa meilleure saison.</p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap main">
+  <div>
+    <div class="switch" role="group" aria-label="Formation">
+      <button type="button" data-f="442" aria-pressed="true">4-4-2</button>
+      <button type="button" data-f="433" aria-pressed="false">4-3-3</button>
+      <button type="button" data-f="343" aria-pressed="false">3-4-3</button>
+      <button type="button" data-f="532" aria-pressed="false">5-3-2</button>
+      <button type="button" data-f="451" aria-pressed="false">4-5-1</button>
+    </div>
+    <div class="pitch" id="pitch" role="img" aria-label="Terrain avec l'équipe type">
+      <i class="ln half"></i><i class="ln circle"></i><i class="ln box t"></i><i class="ln box b"></i><i class="ln six t"></i><i class="ln six b"></i>
+    </div>
+  </div>
+  <div class="side">
+    <h2>Qui a fourni le plus de joueurs</h2>
+    <div id="count"></div>
+    <p class="verdict" id="verdict"></p>
+    <div class="who"><ul id="who"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Le classement par poste</h2>
+  <p class="lead">Les 10 meilleurs à chaque poste. En gras, ceux qui sont dans l'équipe type.</p>
+  <div class="ranks" id="ranks"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Comment c'est calculé</h2>
+  <ul class="method">
+    <li>Saison 2 des Rois Geeks, saisons 1 à 7 et 9 à 20 de la Coupe, soit 1&nbsp;104 matchs relus un par un. La saison 8 est exclue, elle n'a que 4 journées.</li>
+    <li>Note de chaque match sans aucun bonus : on retire le bonus de défense à 4 (+0,5) ou à 5 (+1), le capitaine (+0,5), McDo+, Zahia et Cheat Code. Le malus Suarez (−1) est rendu au joueur visé.</li>
+    <li>Moyenne sur les matchs où le joueur a une note. Il faut au moins 5 matchs dans la saison.</li>
+    <li>Le poste est celui de MPG : un milieu reste milieu, un défenseur reste défenseur.</li>
+    <li>Avant la saison 7 (Rois Geeks S2 et saisons 1 à 6), MPG n'indique pas sur qui tombent le capitaine et McDo+ : ces deux bonus restent dans la note. Même en imaginant le pire, les joueurs de ces saisons gardent leur place (Ghezzal 7,50 → 7,25 au pire, Neymar 7,44 → 7,33, Ibrahimovic 7,38 → 7,13).</li>
+    <li>À moyenne égale, celui qui a joué le plus de matchs passe devant.</li>
+    <li>Vérification : sur les saisons 7, 10, 12, 15 et 19, ces moyennes sont les mêmes que la colonne "Moy" de MPG, à 0,1 près.</li>
+  </ul>
+  <p class="method"><a class="back" href="https://claude.ai/artifact/EX7YhzgYb1FJMUTVf2ZGik">← Les stats de la Geek</a></p>
+</div></section>
+</main>
+
+<script>
+const D={"seasons": "Rois Geeks S2, Coupe S1-S7 et S9-S20 (S8 exclue)", "min_matchs": 5, "matchs": 1104, "joueurs_saisons_qualifies": 2427, "G": [["Sels", "M. Sels", "Strasbourg", "Geektor", 7, 8, 6.38], ["Ruffier", "", "", "deBogeek FC", 1, 14, 6.25], ["Lecomte", "B. Lecomte", "Montpellier", "AS Geekito", 14, 14, 6.21], ["Risser", "R. Risser", "Lens", "AS Geekito", 19, 14, 6.14], ["Petrovic", "D. Petrovic", "Strasbourg", "Hugeek", 18, 14, 6.14], ["Pelé", "", "", "Geektor", 2, 9, 6.11], ["Bizot", "M. Bizot", "Brest", "Geektor", 15, 14, 6.04], ["Rajkovic", "P. Rajkovic", "Reims", "AS Geekito", 12, 14, 6.04], ["Koffi", "H. Koffi", "Angers", "Hugeek", 19, 12, 6.0], ["Navas", "K. Navas", "Paris", "Jean-Geek", 9, 11, 6.0]], "D": [["Kurzawa", "", "", "AS Geekito", "RG2", 5, 6.6], ["Thiago Silva", "", "", "Ch'tigeek FC", "RG2", 6, 6.42], ["Fabinho", "", "", "Delageek", 2, 13, 6.31], ["Soumaoro", "", "", "Tipifc", 5, 6, 6.17], ["Baysse", "", "", "AS Geekito", 1, 6, 6.17], ["Maxwell", "", "", "deBogeek FC", "RG2", 7, 6.14], ["Meunier", "", "", "AS Geekito", 1, 9, 6.11], ["Marquinhos", "", "", "deBogeek FC", 5, 11, 6.09], ["Hamari Traoré", "Hamari Traoré", "", "Tipifc", 12, 6, 6.08], ["Mendy", "", "", "Geektor", 1, 7, 6.07]], "M": [["Ghezzal", "", "", "Geektor", "RG2", 8, 7.5], ["Terrier", "M. Terrier", "Rennes", "Delageek", 13, 10, 6.75], ["Rabiot", "A. Rabiot", "Marseille", "Tipifc", 18, 10, 6.7], ["Di María", "Á. Di María", "", "Hugeek", 12, 5, 6.7], ["Thomasson", "A. Thomasson", "Strasbourg", "Tipifc", 11, 8, 6.69], ["Savanier", "T. Savanier", "Montpellier", "Delageek", 11, 11, 6.68], ["Boufal", "", "", "deBogeek FC", "RG2", 6, 6.67], ["Payet", "D. Payet", "Marseille", "Geektor", 7, 10, 6.65], ["Matuidi", "", "", "AS Geekito", 2, 8, 6.63], ["Bourigeaud", "B. Bourigeaud", "Rennes", "Ch'tigeek FC", 12, 11, 6.59]], "A": [["Mbappé", "K. Mbappé", "Paris", "AS Geekito", 12, 10, 7.55], ["Neymar", "", "", "Hugeek", 3, 9, 7.44], ["Ibrahimovic", "", "", "deBogeek FC", "RG2", 8, 7.38], ["Greenwood", "M. Greenwood", "Marseille", "Geektor", 19, 9, 6.94], ["Messi", "L. Messi", "Paris", "Jean-Geek", 13, 10, 6.85], ["Cavani", "", "", "Geektor", 3, 11, 6.82], ["Toko-Ekambi", "K. Toko-Ekambi", "Lyon", "Jean-Geek", 12, 5, 6.8], ["Del Castillo", "R. Del Castillo", "Brest", "AS Geekito", 19, 9, 6.78], ["Openda", "L. Openda", "Lens", "deBogeek FC", 14, 12, 6.75], ["Pagis", "P. Pagis", "Lorient", "Jean-Geek", 20, 10, 6.75]]};
+const COL={"AS Geekito":"#c9971a","Geektor":"#d0021b","Jean-Geek":"#1f4fd1","Delageek":"#17855a","deBogeek FC":"#7a3fb8","Ch'tigeek FC":"#ec6c12","Hugeek":"#1aa7b8","Tipifc":"#d6408f"};
+const fr=n=>n.toFixed(2).replace('.',',');
+const P=r=>({n:r[0],full:r[1],club:r[2],o:r[3],S:r[4],c:r[5],m:r[6]});
+const sl=S=>S==='RG2'?'Rois Geeks S2':'saison '+S;const ss=S=>S==='RG2'?'RG2':'S'+S;
+const F={"442":{D:4,M:4,A:2},"433":{D:4,M:3,A:3},"343":{D:3,M:4,A:3},"532":{D:5,M:3,A:2},"451":{D:4,M:5,A:1}};
+const Y={G:87,D:68,M:41,A:17};
+document.getElementById('kpis').innerHTML=[[D.matchs,'matchs relus'],[20,'saisons'],[D.joueurs_saisons_qualifies.toLocaleString('fr-FR'),'saisons de joueurs à 5 matchs ou plus'],['0','bonus comptés']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+function xi(f){const t=F[f];return {G:[P(D.G[0])],D:D.D.slice(0,t.D).map(P),M:D.M.slice(0,t.M).map(P),A:D.A.slice(0,t.A).map(P)}}
+function xs(n){if(n===1)return[50];if(n===2)return[32,68];if(n===3)return[18,50,82];if(n===4)return[13,37,63,87];return[10,30,50,70,90]}
+const pitch=document.getElementById('pitch');
+function draw(f){
+  const team=xi(f);pitch.querySelectorAll('.pl').forEach(e=>e.remove());
+  const all=[];
+  for(const L of ['G','D','M','A']){const ps=team[L];const x=xs(ps.length);
+    ps.forEach((p,i)=>{all.push(p);const d=document.createElement('div');d.className='pl'+(ps.length===5?' n5':'');d.style.left=x[i]+'%';d.style.top=(Y[L]-(ps.length===5&&(i===0||i===4)?(L==='D'?6:4):0))+'%';
+      d.innerHTML=`<div class="tok" style="background:${COL[p.o]}">${fr(p.m)}</div><div class="nm">${p.n}</div><div class="sub">${ss(p.S)} · ${p.c} m · ${p.o}</div>`;
+      pitch.appendChild(d);});}
+  pitch.setAttribute('aria-label','Équipe type en '+f.split('').join('-')+' : '+all.map(p=>p.n+' ('+p.o+', '+sl(p.S)+', '+fr(p.m)+')').join(', '));
+  const cnt={};Object.keys(COL).forEach(k=>cnt[k]=[]);all.forEach(p=>cnt[p.o].push(p));
+  const ord=Object.keys(COL).sort((a,b)=>cnt[b].length-cnt[a].length||a.localeCompare(b));
+  document.getElementById('count').innerHTML=ord.map(k=>`<div class="br"><span><i class="dot" style="background:${COL[k]}"></i>${k}</span><div class="t">${cnt[k].map(()=>`<i style="background:${COL[k]}"></i>`).join('')}</div><b>${cnt[k].length}</b></div>`).join('');
+  const max=cnt[ord[0]].length;const top=ord.filter(k=>cnt[k].length===max);const zero=ord.filter(k=>!cnt[k].length);
+  document.getElementById('verdict').innerHTML=(top.length===1?`<b>${top[0]}</b> place le plus de joueurs (${max}).`:`<b>${top.length>1?top.slice(0,-1).join(', ')+' et '+top.at(-1):top[0]}</b> placent le plus de joueurs (${max} chacun).`)+(zero.length?` Personne pour ${zero.length>1?zero.slice(0,-1).join(', ')+' ni '+zero.at(-1):zero[0]}.`:'');
+  document.getElementById('who').innerHTML=all.map(p=>`<li><i class="dot" style="background:${COL[p.o]}"></i><span>${p.full||p.n}</span><small>${p.o} · ${sl(p.S)}</small></li>`).join('');
+  const inXI=new Set(all.map(p=>p.n));
+  const T={G:'Gardiens',D:'Défenseurs',M:'Milieux',A:'Attaquants'};
+  document.getElementById('ranks').innerHTML=['G','D','M','A'].map(L=>`<div class="rk"><h3>${T[L]}</h3><ol>${D[L].map(P).map(p=>`<li class="${inXI.has(p.n)?'in':''}">${p.full||p.n}${inXI.has(p.n)?'<span class="tag">XI</span>':''}<b>${fr(p.m)}</b><small><i class="dot" style="background:${COL[p.o]}"></i>${p.o} · ${sl(p.S)} · ${p.c} matchs</small></li>`).join('')}</ol></div>`).join('');
+}
+document.querySelectorAll('.switch button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
+draw('442');
+</script>
+</body></html>
