@@ -82,7 +82,7 @@ const rich=s=>{let t=esc(s).replace(/\s{2,}/g,' ').replace(/^(-?[\d][\d,.\/]*)/,
 .card .events li{display:block;border:0;padding:8px 0 8px 18px;position:relative;font-size:15px}
 .events li::before{content:"";position:absolute;left:-8px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
 .card .events li>b{display:block;font-family:inherit;font-size:15px;font-weight:800;margin:0}
-</style></head><body>
+.lg{display:inline-block;vertical-align:middle;height:1.5em;width:1.62em;object-fit:cover;object-position:left center;margin-right:.3em}.lg.sq{width:1.5em;object-fit:contain;background:#fff;border-radius:22%;padding:1px;box-sizing:border-box}h1 .lg{height:1.1em;width:1.2em;margin-right:.2em;vertical-align:-.12em}h1 .lg.sq{width:1.1em}th .lg{display:block;margin:0 auto 4px}th.l .lg{margin-left:0}</style></head><body>
 <style>
 .nav{position:sticky;top:0;z-index:50;background:light-dark(#141414,#0b0b0c);color:#fff;border-bottom:3px solid var(--red)}
 .nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 max(5vw,16px) 0 max(5vw,16px);min-height:52px}
@@ -211,10 +211,11 @@ $('kpis').innerHTML=`<div><b>${nS}</b>saisons</div><div><b>${nTit}</b>titres com
 $('bars').innerHTML=T.map(t=>`<div class="br"><span>${who(t.g)}</span><div class="t"><i style="width:${t.pts/T[0].pts*100}%;background:${COL[t.g]}"></i></div><b>${t.pts}</b></div>`).join('');
 $('bareme').textContent='Barème : '+P.comps.map(c=>`${c.n} ${P.bareme[c.k]} pt${P.bareme[c.k]>1?'s':''}`).join(', ')+'. Les titres des débuts (Canal+ et Excel, avant 2016-2017) ne comptent pas. À égalité de points, on départage aux titres Roigeek, puis aux titres MPG.';
 const best=k=>Math.max(...T.map(t=>t[k]));
-$('rank').innerHTML=`<thead><tr><th>Rang</th><th class="l">Geek</th><th>Points</th>${P.comps.map(c=>`<th>${esc(c.n)}<small>${P.bareme[c.k]} pt${P.bareme[c.k]>1?'s':''}</small></th>`).join('')}</tr></thead><tbody>`+
+const LG={roi:'pronogeeks192.png" class="lg sq',mpg:'mpg.png" class="lg',cdm:'mpp.png" class="lg',euro:'mpp.png" class="lg',can:'mpp.png" class="lg'};const lg=k=>LG[k]?`<img src="logos/${LG[k]}" alt="">`:'';
+$('rank').innerHTML=`<thead><tr><th>Rang</th><th class="l">Geek</th><th>Points</th>${P.comps.map(c=>`<th>${lg(c.k)}${esc(c.n)}<small>${P.bareme[c.k]} pt${P.bareme[c.k]>1?'s':''}</small></th>`).join('')}</tr></thead><tbody>`+
  T.map(t=>`<tr><td>${t.r}</td><td class="l p">${who(t.g)}</td><td class="pts">${t.pts}</td>${K.map(k=>`<td class="${t[k]===0?'z':t[k]===best(k)?'best':''}">${t[k]||'·'}</td>`).join('')}</tr>`).join('')+'</tbody>';
 const cell=n=>!n||n==='-'?'<span class="n no">—</span>':n==='covid'?'<span class="n no">Annulée (Covid)</span>':canal(n)?`<span class="n canal">${who(clean(n))}<small>${era(n)}</small></span>`:`<span class="n">${who(n)}</span>`;
-$('pal').innerHTML=`<thead><tr><th class="l">Saison</th>${P.comps.map(c=>`<th class="l">${esc(c.n)}</th>`).join('')}</tr></thead><tbody>`+
+$('pal').innerHTML=`<thead><tr><th class="l">Saison</th>${P.comps.map(c=>`<th class="l">${lg(c.k)}${esc(c.n)}</th>`).join('')}</tr></thead><tbody>`+
  P.saisons.map(s=>s.encours?`<tr class="cur"><td class="s">${s.s}</td><td colspan="${K.length}">En cours</td></tr>`:
  `<tr><td class="s">${s.s}</td>${K.map(k=>`<td>${k==='mpg'?(s.mpg.length?s.mpg.map(cell).join(''):cell()):cell(s[k])}</td>`).join('')}</tr>`).join('')+'</tbody>';
 const tit=B.rankings.find(b=>/titre/i.test(b.t)), ev=B.rankings.find(b=>/evenement|événement/i.test(b.t));
